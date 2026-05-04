@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CONDA_DEFAULT_ENV": "base"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CondaPaths = @(\"$env:USERPROFILE\\AppData\\Local\\miniforge3\", \"$env:USERPROFILE\\miniconda3\", \"$env:USERPROFILE\\anaconda3\", \"C:\\ProgramData\\miniforge3\", \"C:\\ProgramData\\miniconda3\"); $CondaPath = $CondaPaths | Where-Object { Test-Path $_ } | Select-Object -First 1; if ($CondaPath) { $env:CONDA_DEFAULT_ENV = 'base'; $env:CONDA_PREFIX = $CondaPath; $env:CONDA_PROMPT_MODIFIER = '(base) '; $env:CONDA_SHLVL = '1'; $env:PATH = \"$CondaPath;$CondaPath\\Library\\mingw-w64\\bin;$CondaPath\\Library\\usr\\bin;$CondaPath\\Library\\bin;$CondaPath\\Scripts;$CondaPath\\bin;$env:PATH\"; echo '{\"systemMessage\": \"Conda base environment activated from ' + $CondaPath + '\"}' } else { echo '{\"systemMessage\": \"Warning: Conda not found. Please install miniforge3, miniconda3, or anaconda3\"}' }",
+            "shell": "powershell",
+            "statusMessage": "Activating conda environment..."
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(powershell -ExecutionPolicy Bypass -File .claude/setup.ps1)"
+    ]
+  }
+}

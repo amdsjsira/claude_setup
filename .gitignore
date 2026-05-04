@@ -1,0 +1,15 @@
+# Keep local overrides private
+.claude/settings.local.json
+
+# Visual Studio build artifacts
+*.exe
+*.obj
+*.pdb
+*.ilk
+bin/
+obj/
+.vs/
+
+# VSCode/Cline
+.vscode/
+.cline_storage/
